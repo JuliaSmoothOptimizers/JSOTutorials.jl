@@ -15,7 +15,7 @@ jobs:
       job-strategy-matrix: ${{ steps.generate.outputs.job-strategy-matrix }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           fetch-depth: 5
       - name: Generate MATRIX
@@ -46,18 +46,18 @@ jobs:
       matrix: ${{ fromJSON(needs.generate-job-strategy-matrix.outputs.job-strategy-matrix) }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install Julia
-        uses: julia-actions/setup-julia@v1
+        uses: julia-actions/setup-julia@v3
         with:
           version: 1
       - name: Build tutorial
         run: |
           bash .github/workflows/build_tutorial.sh ${{ matrix.tutorial }}
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           path: parsed/*
 
@@ -70,7 +70,7 @@ jobs:
       BRANCH: 'jsotutorials-${{ github.event_name }}-${{ github.sha }}'
     steps:
       - name: Download artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: .
       - name: list
@@ -88,7 +88,7 @@ jobs:
           git commit -am ":robot: Tutorials deployment from $GITHUB_SHA"
           git push -u origin $BRANCH -f
       - name: Create pull request
-        uses: actions/github-script@v6
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.JSOTUTORIALS_TOKEN }}
           script: |
