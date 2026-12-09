@@ -7,7 +7,7 @@ Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
 SolverBenchmark = "581a75fa-a23a-52d0-a590-d6201de2218a"
 
 [compat]
-ADNLPModels = "0.7"
+ADNLPModels = "0.8"
 JSOSolvers = "0.14"
 OptimizationProblems = "0.7"
 Plots = "1"
